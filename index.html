@@ -1328,6 +1328,17 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 .cpop-x{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:rgba(255,255,255,.85);cursor:pointer}
 .cpop-x:hover{background:rgba(255,255,255,.1);color:#fff}
 @media (max-width:760px){.cpop{display:none!important}}
+/* How I Work: desktop card grid */
+@media (min-width:761px){
+#strengths .hw{gap:16px!important;counter-reset:hw}
+#strengths .hw .hw-row{counter-increment:hw;position:relative;padding:clamp(22px,3.4vh,36px) clamp(28px,3vw,40px)!important;border:0!important;border-radius:24px;background:#F6F8FB;transition:background .2s}
+#strengths .hw .hw-row:hover{background:#F0F4FA}
+#strengths .hw .hw-row::before{content:"0" counter(hw);display:block;margin-bottom:clamp(2px,.8vh,8px);font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+#strengths .hw .hw-k{font-size:clamp(24px,min(2.6vw,4.2vh),34px)!important}
+#strengths .hw .hw-t{font-size:18px!important;margin-top:clamp(6px,1.4vh,14px)!important}
+#strengths .hw .hw-b{font-size:14.5px!important;color:#4B5563!important}
+#strengths .hw-title{margin-bottom:clamp(16px,3.6vh,44px)!important}
+}
 /* CRM problem eyebrows */
 .cr-eb{display:block;color:#085EE9;font-size:13px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
 /* band labels: never truncate on desktop */
@@ -3832,7 +3843,7 @@ function setMenu(o){menu.classList.toggle("open",o); burger.setAttribute("aria-e
 burger.addEventListener("click",()=>setMenu(!menu.classList.contains("open")));
 menu.addEventListener("click",e=>{if(e.target.closest("a")) setMenu(false);});
 /* desktop: land section headings just below the sticky bars */
-menu.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute("data-contact")||matchMedia("(max-width:760px)").matches)return;const id=a.getAttribute("href").slice(1),sec=document.getElementById(id);if(!sec)return;e.preventDefault();if(id==="about"){scrollTo({top:0,behavior:"smooth"});return;}const t=sec.querySelector("h2")||sec,bar=nav.offsetHeight+(document.querySelector(".mq")?.offsetHeight||0);scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-bar-36),behavior:"smooth"});});
+menu.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute("data-contact")||matchMedia("(max-width:760px)").matches)return;if(e.detail>0)a.blur();const id=a.getAttribute("href").slice(1),sec=document.getElementById(id);if(!sec)return;e.preventDefault();if(id==="about"){scrollTo({top:0,behavior:"smooth"});return;}const t=sec.querySelector("h2")||sec,bar=nav.offsetHeight+(document.querySelector(".mq")?.offsetHeight||0);scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-bar-36),behavior:"smooth"});});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus();}});
 document.addEventListener("click",e=>{if(menu.classList.contains("open")&&!e.target.closest(".nav")) setMenu(false);});
 $$(".menu a").forEach(a=>a.dataset.t=a.textContent);
