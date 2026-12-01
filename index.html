@@ -3909,7 +3909,7 @@ document.addEventListener("click",e=>{if(e.target.closest(".pf-dd"))return;const
 
 
 
-<section class="cpop" id="ctapop" aria-label="연락하기 안내" hidden><div class="cpop-t"><b>함께 일할 마케터를 찾고 계신가요?</b><span>채용이나 협업 제안을 남겨주시면 메일로 회신드릴게요.</span></div><button type="button" class="cpop-go">제안하기</button><button type="button" class="cpop-x" aria-label="안내 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></section>
+<section class="cpop" id="ctapop" aria-label="연락하기 안내" hidden><div class="cpop-t"><b>함께 일할 마케터를 찾고 계신가요?</b><span>채용 제안을 남겨주시면 확인 후 연락드릴게요.</span></div><button type="button" class="cpop-go">제안하기</button><button type="button" class="cpop-x" aria-label="안내 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></section>
 <script>(()=>{const p=document.getElementById("ctapop"),K="pf_cpop_off",dt=matchMedia("(min-width:761px)");let off=false;try{off=sessionStorage.getItem(K)==="1"}catch(e){}
 const hide=()=>{p.classList.remove("cp-on");setTimeout(()=>{p.hidden=true},300)};
 const chk=()=>{if(off||!dt.matches){if(!p.hidden)hide();return}const h=document.getElementById("about");if(h&&scrollY>h.offsetHeight*.6){if(p.hidden){p.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("cp-on")))}}};
