@@ -4072,10 +4072,18 @@ document.addEventListener("click",e=>{if(!window.gtag||!e.isTrusted)return;const
 document.addEventListener("copy",()=>{if(window.gtag)gtag("event","copy_text",{text:String(getSelection()).slice(0,60)})});})();
 </script>
 <script>
-(function(){var b=document.getElementById("xvth");if(!b)return;b.addEventListener("click",function(){if(b.dataset.on)return;b.dataset.on=1;
+(function(){var b=document.getElementById("xvth");if(!b)return;
+var T="career_story",ev=function(n,v,x){if(!window.gtag)return;var o={video_title:T,video_provider:"self",video_url:"career-story.mp4"};if(v){o.video_duration=Math.round(v.duration||0);o.video_current_time=Math.round(v.currentTime||0)}for(var k in x)o[k]=x[k];gtag("event",n,o)};
+b.addEventListener("click",function(){
+var w=document.createElement("div");w.className="xv-th";w.style.cursor="default";
 var f=document.createElement("video");f.src="career-story.mp4";f.controls=true;f.playsInline=true;f.preload="auto";f.setAttribute("playsinline","");
-b.appendChild(f);var p=f.play();if(p&&p.catch)p.catch(function(){});b.closest(".xvid").classList.add("on");b.style.cursor="default";
-if(window.gtag)gtag("event","video_play",{video_title:"이직 다큐",video_provider:"self"});});})();
+w.appendChild(f);b.replaceWith(w);w.closest(".xvid").classList.add("on");
+ev("video_click",null,{});
+var started=0,done={},sent=0;
+f.addEventListener("playing",function(){if(!started){started=1;ev("video_start",f,{})}});
+f.addEventListener("timeupdate",function(){if(!f.duration)return;var pc=f.currentTime/f.duration*100;[25,50,75].forEach(function(m){if(pc>=m&&!done[m]){done[m]=1;ev("video_progress",f,{video_percent:m})}})});
+f.addEventListener("ended",function(){if(!sent){sent=1;ev("video_complete",f,{video_percent:100})}});
+var p=f.play();if(p&&p.catch)p.catch(function(){});},{once:true});})();
 </script>
 </body>
 </html>
