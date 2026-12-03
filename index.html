@@ -4089,7 +4089,7 @@ document.addEventListener("copy",()=>{if(window.gtag)gtag("event","copy_text",{t
 var T="career_story",ev=function(n,v,x){if(!window.gtag)return;var o={video_title:T,video_provider:"self",video_url:"career-story.mp4"};if(v){o.video_duration=Math.round(v.duration||0);o.video_current_time=Math.round(v.currentTime||0)}for(var k in x)o[k]=x[k];gtag("event",n,o)};
 b.addEventListener("click",function(){
 var w=document.createElement("div");w.className="xv-th";w.style.cursor="default";
-var f=document.createElement("video");f.src="career-story.mp4?v=2";f.controls=true;f.playsInline=true;f.preload="auto";f.setAttribute("playsinline","");
+var f=document.createElement("video");f.src="career-story.mp4?v=3";f.controls=true;f.playsInline=true;f.preload="auto";f.setAttribute("playsinline","");
 w.appendChild(f);b.replaceWith(w);w.closest(".xvid").classList.add("on");
 ev("video_click",null,{});
 var started=0,done={},sent=0;
