@@ -1357,7 +1357,13 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 #experience .xv-mbr{display:none}
 #experience .xvid.on .xv-play,#experience .xvid.on .xv-dur{display:none}
 @media (max-width:760px){
-#experience .xvid{grid-template-columns:1fr;gap:0;margin-top:40px}
+#experience .xvid{grid-template-columns:1fr;gap:0;margin:56px -20px 0;padding:44px 20px;background:var(--soft)}
+#experience .xvid .xv-tx{display:contents}
+#experience .xvid .xv-tx h3.xv-hd{order:0;margin:0 0 20px}
+#experience .xvid .xv-th{order:1}
+#experience .xvid .xv-b{order:2;margin-top:24px}
+#experience .xvid .xv-w{order:3}
+section#experience{padding-bottom:0!important}
 #experience .xv-th{border-radius:12px}
 #experience .xv-play{width:52px;height:52px;margin:-26px 0 0 -26px}
 #experience .xv-tx{padding-top:16px}
