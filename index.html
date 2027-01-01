@@ -2508,11 +2508,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <blockquote class="pd-q">“외부 결제창에서 추적이 끊긴 것이고, 오가닉 구매도 Meta 광고 효과입니다.”</blockquote>
 <div class="pd-flow pd-flow-q">
 <div class="pd-step"><span>검증 ① · 추적이 끊겼는가</span><b>Conversions API 도입</b><small>개발팀과 결제 완료 데이터를 서버에서 직접 전송</small></div>
-<div class="pd-step"><span>검증 ② · 오가닉 구매도 광고 효과인가</span><b>국가 · 일자별 대조</b><small>Meta 광고비를 쓴 국가에서 이후 3일 안에 구매가 있었는지 일자별로 대조</small></div>
+<div class="pd-step"><span>검증 ② · 오가닉 구매도 광고 효과인가</span><b>국가 · 일자별 대조</b><small>Meta 광고비를 쓴 국가에서 이후 구매가 이어졌는지 일자별로 대조</small></div>
 <div class="pd-step dark"><span>확인</span><b>측정은 정상, 구조가 문제</b><small>서버 전송 후에도 구매 전환 변화 없음 · 지출과 구매가 함께 움직이지 않음</small></div>
 </div>
 <div class="pd-days" role="img" aria-label="한 국가의 Meta 지출과 구매를 일자별로 대조한 예시">
-<div class="pd-dh"><b>한 국가 · 14일 예시</b><em>지출 후 3일 내 구매 없음</em></div>
+<div class="pd-dh"><b>한 국가 · 14일 예시</b><em>지출 후 구매로 이어지지 않음</em></div>
 <div class="pd-dr"><span>Meta 광고비 집행</span><div><i></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i></div></div>
 <div class="pd-dr"><span>그 국가의 구매</span><div><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="pd-dr pd-dx"><span>일차</span><div><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div></div>
@@ -3649,7 +3649,7 @@ const CASES=[
   sum:"대행사가 광고비 대부분을 Meta에 편성했지만 판매는 전년보다 부진했습니다. 전년도 데이터와 올해 구매 데이터로 편성 근거를 검증하고, 리타겟팅 · 리드 · 실적 최대화 캠페인을 더한 구조를 제안해 바꿨습니다.",
   facts:[["내 역할","예산 · 성과 판단 · 해외 대행사 관리 · 대시보드 설계"],["채널","Meta · Google · X · LinkedIn · Naver"],["도구","Looker Studio · GA4 · Conversions API"]],
   problems:[["전년도와 반대 방향의 예산","전년도 초기 광고 판매는 대부분 Google에서 나왔지만, 올해 초기 Google 예산은 전체의 12.5%였습니다."],["리타겟팅이 빠진 구조","올해는 넓은 타깃의 구매 전환 캠페인만 운영되고 있었습니다."]],
-  steps:[["편성 근거 확인","전년도 판매 데이터와 캠페인 구조를 올해 편성과 비교하고, 채널별 리포트를 Looker Studio 대시보드 하나로 통합해 플랫폼 전환과 GA4 구매를 나란히 놓았습니다."],["측정 · 성과 검증","개발팀과 Conversions API를 도입하고, Meta 광고비를 쓴 국가에서 이후 3일 안에 구매가 있었는지 일자별로 대조했습니다. 측정은 정상이었고 문제는 캠페인 구조였습니다."],["캠페인 재편","재편 제안서를 작성해 대행사에 전달했고, 합의해 Meta 리타겟팅 · 리드 캠페인과 Google 실적 최대화 캠페인을 신설했습니다."]],
+  steps:[["편성 근거 확인","전년도 판매 데이터와 캠페인 구조를 올해 편성과 비교하고, 채널별 리포트를 Looker Studio 대시보드 하나로 통합해 플랫폼 전환과 GA4 구매를 나란히 놓았습니다."],["측정 · 성과 검증","개발팀과 Conversions API를 도입하고, Meta 광고비를 쓴 국가에서 이후 구매가 이어졌는지 일자별로 대조했습니다. 측정은 정상이었고 문제는 캠페인 구조였습니다."],["캠페인 재편","재편 제안서를 작성해 대행사에 전달했고, 합의해 Meta 리타겟팅 · 리드 캠페인과 Google 실적 최대화 캠페인을 신설했습니다."]],
   results:[["캠페인 재편","증액 대신 구조 변경 · 제안서로 대행사와 합의"],["구매 발생","신설한 리타겟팅 · 실적 최대화 캠페인"],["같은 화면","마케팅·영업·경영진의 공통 근거"]],
   lesson:"측정이 맞는지 먼저 확인하고, 그다음에 예산을 움직입니다. 유입량이 큰 채널이 전환을 만들지는 않습니다.",card:"대행사 편성을 데이터로 검증",ct:"광고 매체 통합\n대시보드 구축 및 캠페인 재편"},
  {id:"coinness-issue",co:"코인니스",tags:["Growth"],big:"1,800명",bl:"파이코인 상장 당일 댓글 참여",card:"하루 1,800명 참여",ct:"이슈 당일 대응\n캠페인 기획·운영",
